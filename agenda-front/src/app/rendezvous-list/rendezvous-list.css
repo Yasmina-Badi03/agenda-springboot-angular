@@ -1,0 +1,59 @@
+.agenda-list {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.agenda-card {
+  background: linear-gradient(135deg, #f8fafc 0%, #e3f0ff 100%);
+  border-left: 6px solid #c9e6fd;
+  box-shadow: 0 4px 16px rgba(100, 181, 246, 0.08);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.agenda-card:hover {
+  box-shadow: 0 8px 32px rgba(100, 181, 246, 0.18);
+  transform: translateY(-4px) scale(1.02);
+}
+
+.agenda-date {
+  font-size: 1rem;
+  color: #335271;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.agenda-status {
+  font-size: 0.95rem;
+  font-weight: bold;
+}
+
+.agenda-card h5 {
+  color: #2c4d6e;
+}
+
+
+
+
+.text-success {
+  color: #388e3c !important;
+}
+
+.text-secondary {
+  color: #757575 !important;
+}
+/* Ajoute à la fin de rendezvous-list.css */
+.agenda-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #315375;
+  background: linear-gradient(90deg, #90caf9 0%, #e3f2fd 100%);
+  
+  background-clip: text;
+ 
+  text-align: center;
+  padding: 0.5rem 0;
+ 
+}

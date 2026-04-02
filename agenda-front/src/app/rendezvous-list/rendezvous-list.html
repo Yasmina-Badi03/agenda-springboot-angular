@@ -1,0 +1,29 @@
+
+  <h2 class="agenda-title">Agenda</h2>
+  <p class="text-muted" style="text-align: center;">Consultez et gérez vos événements planifiés</p>
+
+  <div class="agenda-list row g-4">
+    <div style="text-align: right; margin-bottom: 15px;">
+      <button routerLink="/nouveau"  class="btn btn-success btn-sm ">Nouveau rendez-vous</button>
+    </div>
+    <div *ngFor="let rdv of rendezvous" class="col-12 col-sm-6 col-lg-3">
+      <div class="agenda-card shadow-sm p-3 rounded-4 position-relative h-100">
+        <div class="d-flex align-items-center mb-2">
+          <span class="agenda-date me-3">
+            <i class="bi bi-calendar-event"></i>
+            {{ rdv.dateHeure | date:'EEE d MMM yyyy, HH:mm' }}
+          </span>
+          <span class="agenda-status ms-auto" [class.text-success]="rdv.status === 'terminé'" [class.text-secondary]="rdv.status !== 'terminé'">
+            {{ rdv.status || 'à venir' }}
+          </span>
+        </div>
+        <h5 class="fw-bold mb-1">{{ rdv.titre }}</h5>
+        <p class="mb-2 text-muted">{{ rdv.description }}</p>
+        <div class="d-flex gap-2">
+          <button class="btn btn-sm btn-light" (click)="markAsDone(rdv.id!)" [disabled]="rdv.status === 'terminé'">Terminer</button>
+          <button class="btn btn-sm btn-light" (click)="delete(rdv.id!)">Supprimer</button>
+          <a [routerLink]="['/modifier', rdv.id]" class=" btn btn-sm btn-warning "> Modifier  </a>
+        </div>
+      </div>
+    </div>
+  </div>
